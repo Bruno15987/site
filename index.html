@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Community — onde devs se encontram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #14121f;
+  --bg-soft: #1b1830;
+  --bg-card: #1f1c35;
+  --bg-card-hover: #252140;
+  --line: #322c52;
+  --line-soft: #2a2545;
+  --text: #f1eefc;
+  --text-dim: #b3acd4;
+  --text-faint: #756e9a;
+  --coral: #ff6b4a;
+  --coral-dim: #ff6b4a33;
+  --teal: #5eead4;
+  --teal-dim: #5eead433;
+  --yellow: #ffd166;
+  --radius: 14px;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, #ff6b4a14 0%, transparent 35%),
+    radial-gradient(circle at 85% 10%, #5eead414 0%, transparent 40%);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+input,textarea,select{font-family:inherit;}
+::selection{background:var(--coral); color:#14121f;}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px;}
+
+/* ---------- Layout shells ---------- */
+.app{display:flex; min-height:100vh; flex-direction:column;}
+.container{width:100%; max-width:1180px; margin:0 auto; padding:0 24px;}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky; top:0; z-index:50;
+  background:rgba(20,18,31,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0;}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-weight:700; font-size:18px;}
+.brand .dot{width:10px; height:10px; border-radius:50%; background:var(--coral); box-shadow:0 0 12px var(--coral);}
+.brand .slash{color:var(--coral);}
+.nav-links{display:flex; align-items:center; gap:6px;}
+.nav-links a, .nav-links button.linklike{
+  font-size:14px; color:var(--text-dim); padding:8px 14px; border-radius:8px; background:none; border:none;
+  transition:.15s;
+}
+.nav-links a:hover, .nav-links button.linklike:hover{color:var(--text); background:var(--bg-soft);}
+.nav-links a.active{color:var(--text); background:var(--bg-soft);}
+.nav-actions{display:flex; align-items:center; gap:10px;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 18px; border-radius:9px; border:1px solid var(--line);
+  background:var(--bg-soft); color:var(--text); font-weight:600; font-size:14px;
+  transition:.15s;
+}
+.btn:hover{border-color:var(--text-faint); background:var(--bg-card-hover);}
+.btn-primary{background:var(--coral); border-color:var(--coral); color:#1a1326;}
+.btn-primary:hover{background:#ff8166; border-color:#ff8166;}
+.btn-ghost{background:transparent; border-color:transparent;}
+.btn-ghost:hover{background:var(--bg-soft); border-color:var(--line);}
+.btn-sm{padding:6px 12px; font-size:13px;}
+.btn-danger{color:#ff6b6b; border-color:#ff6b6b55;}
+.btn-danger:hover{background:#ff6b6b1a;}
+.avatar{
+  width:34px; height:34px; border-radius:50%;
+  background:linear-gradient(135deg, var(--coral), var(--teal));
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-weight:700; color:#14121f; font-size:14px;
+}
+.user-menu{position:relative;}
+.user-trigger{display:flex; align-items:center; gap:8px; background:none; border:none; color:var(--text); padding:4px;}
+.dropdown{
+  position:absolute; right:0; top:48px; background:var(--bg-card); border:1px solid var(--line);
+  border-radius:12px; min-width:200px; padding:8px; display:none; flex-direction:column; gap:2px;
+  box-shadow:0 12px 32px #00000066;
+}
+.dropdown.open{display:flex;}
+.dropdown a, .dropdown button{
+  text-align:left; padding:10px 12px; border-radius:8px; background:none; border:none; color:var(--text-dim); font-size:14px;
+}
+.dropdown a:hover, .dropdown button:hover{background:var(--bg-soft); color:var(--text);}
+.dropdown hr{border:none; border-top:1px solid var(--line-soft); margin:6px 4px;}
+.mobile-toggle{display:none; background:none; border:none; color:var(--text); font-size:22px;}
+
+/* ---------- Hero ---------- */
+.hero{padding:84px 0 64px; position:relative; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center;}
+.eyebrow{
+  font-family:var(--mono); font-size:13px; color:var(--teal); display:flex; align-items:center; gap:8px;
+  margin-bottom:18px; letter-spacing:.5px;
+}
+.eyebrow::before{content:"$"; color:var(--coral);}
+.hero h1{
+  font-family:var(--mono); font-weight:800; font-size:46px; line-height:1.15; letter-spacing:-1px;
+  margin-bottom:20px;
+}
+.hero h1 .accent{color:var(--coral);}
+.hero h1 .cursor{display:inline-block; width:3px; height:38px; background:var(--coral); vertical-align:-6px; animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.hero p.lead{font-size:17px; color:var(--text-dim); max-width:520px; margin-bottom:30px;}
+.hero-actions{display:flex; gap:14px; margin-bottom:36px; flex-wrap:wrap;}
+.hero-stats{display:flex; gap:32px; flex-wrap:wrap;}
+.stat .num{font-family:var(--mono); font-size:24px; font-weight:700; color:var(--text);}
+.stat .label{font-size:12.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.5px;}
+
+.terminal{
+  background:#100e1c; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  box-shadow:0 24px 60px #00000077;
+}
+.terminal-bar{
+  display:flex; align-items:center; gap:8px; padding:12px 14px; background:#17142a; border-bottom:1px solid var(--line);
+}
+.terminal-bar span{width:11px; height:11px; border-radius:50%;}
+.terminal-bar span:nth-child(1){background:#ff5f56;}
+.terminal-bar span:nth-child(2){background:#ffbd2e;}
+.terminal-bar span:nth-child(3){background:#27c93f;}
+.terminal-bar .ttitle{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-faint);}
+.terminal-body{padding:20px; font-family:var(--mono); font-size:13.5px; color:var(--text-dim); line-height:1.9;}
+.terminal-body .l1{color:var(--teal);}
+.terminal-body .l2{color:var(--text-faint);}
+.terminal-body .out{color:var(--text);}
+.terminal-body .tag{color:var(--yellow);}
+
+/* ---------- Section headers ---------- */
+.section{padding:48px 0;}
+.section-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:26px; gap:16px; flex-wrap:wrap;}
+.section-head h2{font-family:var(--mono); font-size:24px; font-weight:700;}
+.section-head p{color:var(--text-faint); font-size:14px; margin-top:4px;}
+
+/* ---------- Toolbar (search/filter) ---------- */
+.toolbar{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:28px;}
+.search-box{
+  flex:1; min-width:220px; display:flex; align-items:center; gap:10px;
+  background:var(--bg-card); border:1px solid var(--line); border-radius:10px; padding:10px 14px;
+}
+.search-box input{background:none; border:none; outline:none; color:var(--text); width:100%; font-size:14px;}
+.search-box input::placeholder{color:var(--text-faint);}
+.chip-row{display:flex; gap:8px; flex-wrap:wrap;}
+.chip{
+  padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--bg-card);
+  font-size:13px; color:var(--text-dim); white-space:nowrap; transition:.15s;
+}
+.chip:hover{border-color:var(--text-faint);}
+.chip.active{background:var(--coral); border-color:var(--coral); color:#1a1326; font-weight:600;}
+.sort-select{
+  background:var(--bg-card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; color:var(--text-dim); font-size:13px;
+}
+
+/* ---------- Cards grid ---------- */
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(290px,1fr)); gap:20px;}
+.card{
+  background:var(--bg-card); border:1px solid var(--line-soft); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column; transition:.18s; position:relative;
+}
+.card:hover{transform:translateY(-3px); border-color:var(--coral); box-shadow:0 14px 34px #00000055;}
+.card-img{height:140px; width:100%; object-fit:cover; background:linear-gradient(135deg, var(--bg-soft), var(--bg-card));}
+.card-img-fallback{
+  height:140px; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:34px; font-weight:800;
+  background:linear-gradient(135deg, #2a2350, #382a4a); color:var(--text-dim);
+}
+.card-body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.card-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.cat-tag{
+  font-family:var(--mono); font-size:11px; padding:3px 9px; border-radius:6px; background:var(--teal-dim); color:var(--teal);
+  text-transform:uppercase; letter-spacing:.4px; font-weight:600;
+}
+.fav-btn{background:none; border:none; color:var(--text-faint); font-size:18px; padding:2px;}
+.fav-btn.active{color:var(--coral);}
+.card h3{font-size:17px; font-weight:700;}
+.card p.desc{font-size:13.5px; color:var(--text-dim); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.card-meta{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:6px; font-size:12.5px; color:var(--text-faint);}
+.card-meta .owner{display:flex; align-items:center; gap:6px;}
+.mini-avatar{width:20px; height:20px; border-radius:50%; background:linear-gradient(135deg, var(--coral), var(--teal)); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; color:#14121f; font-family:var(--mono);}
+.card-actions{display:flex; gap:8px; margin-top:6px;}
+.card-actions .btn{flex:1; justify-content:center; padding:9px;}
+.empty-state{
+  text-align:center; padding:60px 20px; color:var(--text-faint); border:1px dashed var(--line); border-radius:14px;
+}
+.empty-state .big{font-family:var(--mono); font-size:40px; margin-bottom:10px;}
+
+/* ---------- Footer ---------- */
+footer.site{border-top:1px solid var(--line-soft); margin-top:60px; padding:40px 0; color:var(--text-faint); font-size:13px;}
+.footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+.footer-links{display:flex; gap:18px;}
+
+/* ---------- Modal ---------- */
+.overlay{
+  position:fixed; inset:0; background:#0a0814cc; backdrop-filter:blur(4px); display:none;
+  align-items:center; justify-content:center; z-index:200; padding:20px;
+}
+.overlay.open{display:flex;}
+.modal{
+  background:var(--bg-card); border:1px solid var(--line); border-radius:16px; width:100%; max-width:480px;
+  max-height:90vh; overflow-y:auto; padding:28px; position:relative;
+}
+.modal.wide{max-width:640px;}
+.modal-close{position:absolute; top:18px; right:18px; background:none; border:none; color:var(--text-faint); font-size:20px;}
+.modal-close:hover{color:var(--text);}
+.modal h2{font-family:var(--mono); font-size:21px; margin-bottom:6px;}
+.modal .sub{color:var(--text-faint); font-size:13.5px; margin-bottom:22px;}
+.field{margin-bottom:16px;}
+.field label{display:block; font-size:13px; color:var(--text-dim); margin-bottom:6px; font-weight:600;}
+.field input, .field textarea, .field select{
+  width:100%; background:var(--bg-soft); border:1px solid var(--line); border-radius:9px; padding:11px 13px;
+  color:var(--text); font-size:14px; outline:none; transition:.15s;
+}
+.field input:focus, .field textarea:focus, .field select:focus{border-color:var(--coral);}
+.field textarea{resize:vertical; min-height:90px;}
+.field-hint{font-size:12px; color:var(--text-faint); margin-top:5px;}
+.field-error{font-size:12px; color:#ff6b6b; margin-top:5px; display:none;}
+.field.invalid input, .field.invalid textarea{border-color:#ff6b6b;}
+.field.invalid .field-error{display:block;}
+.toggle-row{display:flex; align-items:center; gap:8px; margin-bottom:18px;}
+.image-or{display:flex; gap:8px; margin-bottom:10px;}
+.image-or button{flex:1; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--bg-soft); color:var(--text-faint); font-size:12.5px;}
+.image-or button.active{border-color:var(--coral); color:var(--coral);}
+.img-preview{width:100%; height:130px; border-radius:9px; object-fit:cover; margin-top:8px; display:none; background:var(--bg-soft);}
+.modal-actions{display:flex; gap:10px; margin-top:20px;}
+.modal-actions .btn{flex:1; justify-content:center;}
+.switch-text{text-align:center; margin-top:18px; font-size:13.5px; color:var(--text-faint);}
+.switch-text button{background:none; border:none; color:var(--coral); font-weight:600; font-size:13.5px;}
+
+/* ---------- Toast ---------- */
+#toast-host{position:fixed; bottom:24px; right:24px; display:flex; flex-direction:column; gap:10px; z-index:300;}
+.toast{
+  background:var(--bg-card); border:1px solid var(--line); border-left:4px solid var(--teal);
+  padding:13px 18px; border-radius:9px; font-size:13.5px; min-width:240px; box-shadow:0 10px 28px #00000066;
+  animation:slidein .2s ease;
+}
+.toast.error{border-left-color:#ff6b6b;}
+@keyframes slidein{from{transform:translateX(20px); opacity:0;} to{transform:translateX(0); opacity:1;}}
+
+/* ---------- Pages ---------- */
+.page{display:none;}
+.page.active{display:block;}
+
+/* Group detail page */
+.detail-hero{
+  border-radius:16px; overflow:hidden; border:1px solid var(--line-soft); margin-bottom:30px;
+}
+.detail-img{width:100%; height:260px; object-fit:cover;}
+.detail-img-fallback{width:100%; height:260px; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:64px; font-weight:800; background:linear-gradient(135deg,#2a2350,#382a4a); color:var(--text-dim);}
+.detail-info{padding:26px;}
+.detail-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px;}
+.detail-top h1{font-family:var(--mono); font-size:28px;}
+.detail-stats{display:flex; gap:18px; color:var(--text-faint); font-size:13px; margin-bottom:20px; flex-wrap:wrap;}
+.detail-stats span{display:flex; align-items:center; gap:6px;}
+.detail-desc{color:var(--text-dim); font-size:15px; line-height:1.8; white-space:pre-wrap;}
+.back-link{display:inline-flex; align-items:center; gap:6px; color:var(--text-faint); font-size:13.5px; margin-bottom:20px;}
+.back-link:hover{color:var(--text);}
+
+/* Profile */
+.profile-head{display:flex; align-items:center; gap:18px; margin-bottom:36px; flex-wrap:wrap;}
+.profile-avatar{width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg, var(--coral), var(--teal)); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:28px; font-weight:800; color:#14121f;}
+.profile-name{font-family:var(--mono); font-size:22px; font-weight:700;}
+.profile-email{color:var(--text-faint); font-size:13.5px;}
+.tabs{display:flex; gap:6px; border-bottom:1px solid var(--line-soft); margin-bottom:24px;}
+.tab{padding:10px 16px; font-size:14px; color:var(--text-faint); border-bottom:2px solid transparent; background:none; border-top:none; border-left:none; border-right:none;}
+.tab.active{color:var(--text); border-bottom-color:var(--coral);}
+
+/* Admin */
+.admin-table{width:100%; border-collapse:collapse;}
+.admin-table th{text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--text-faint); padding:10px 12px; border-bottom:1px solid var(--line-soft);}
+.admin-table td{padding:12px; border-bottom:1px solid var(--line-soft); font-size:13.5px; vertical-align:middle;}
+.admin-table tr:hover td{background:var(--bg-soft);}
+.badge{font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:6px; background:var(--bg-soft); color:var(--text-dim);}
+
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr;}
+  .nav-links{position:fixed; top:64px; left:0; right:0; background:var(--bg-card); flex-direction:column; align-items:stretch; padding:10px; border-bottom:1px solid var(--line); display:none; gap:2px;}
+  .nav-links.open{display:flex;}
+  .mobile-toggle{display:block;}
+  .hero h1{font-size:32px;}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="site">
+    <div class="container nav">
+      <a href="#/" class="brand" onclick="go('home')"><span class="dot"></span>dev<span class="slash">/</span>community</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#" id="lnk-home" class="active" onclick="go('home');closeMobile();return false;">Início</a>
+        <a href="#" id="lnk-ranking" onclick="go('ranking');closeMobile();return false;">Ranking</a>
+        <a href="#" onclick="requireAuth(()=>openGroupModal());closeMobile();return false;">Criar grupo</a>
+        <a href="#" onclick="go('admin');closeMobile();return false;" id="adminLink" style="display:none;">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" id="navCreateBtn" onclick="requireAuth(()=>openGroupModal())">+ Novo grupo</button>
+        <div id="authArea"></div>
+        <button class="mobile-toggle" onclick="toggleMobile()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex:1;">
+
+    <div class="page active" id="page-home">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">conectando devs desde sempre</div>
+            <h1>Encontre sua <span class="accent">tribo</span> de devs<span class="cursor"></span></h1>
+            <p class="lead">Descubra comunidades de programação, compartilhe o grupo que você criou e converse com gente que entende exatamente o que é um erro de CORS às 2h da manhã.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="document.getElementById('searchInput').focus(); document.getElementById('searchInput').scrollIntoView({behavior:'smooth'});">Explorar grupos</button>
+              <button class="btn" onclick="requireAuth(()=>openGroupModal())">Criar comunidade</button>
+            </div>
+            <div class="hero-stats">
+              <div class="stat"><div class="num" id="statGroups">0</div><div class="label">grupos ativos</div></div>
+              <div class="stat"><div class="num" id="statUsers">0</div><div class="label">devs cadastrados</div></div>
+              <div class="stat"><div class="num" id="statLikes">0</div><div class="label">curtidas dadas</div></div>
+            </div>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span></span><span></span><span></span><div class="ttitle">~/dev-community</div></div>
+            <div class="terminal-body">
+              <div class="l1">$ devcommunity --join <span class="tag">#frontend</span></div>
+              <div class="out">→ encontrado: React Brasil, 12.4k membros</div>
+              <div class="l1">$ devcommunity --join <span class="tag">#ia</span></div>
+              <div class="out">→ encontrado: ML Talks, 3.2k membros</div>
+              <div class="l2">// crie o seu grupo em segundos, sem fricção</div>
+              <div class="l1">$ devcommunity --create <span class="tag">"meu-grupo"</span></div>
+              <div class="out">✓ grupo publicado e pronto para crescer</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Explorar comunidades</h2>
+              <p>Filtre por tecnologia ou busque pelo nome do grupo</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="search-box">
+              <span>🔎</span>
+              <input id="searchInput" placeholder="Buscar grupos por nome ou descrição..." oninput="renderGroups()">
+            </div>
+            <select class="sort-select" id="sortSelect" onchange="renderGroups()">
+              <option value="recent">Mais recentes</option>
+              <option value="popular">Mais populares</option>
+              <option value="az">A–Z</option>
+            </select>
+          </div>
+          <div class="chip-row" id="categoryChips"></div>
+          <div style="height:20px;"></div>
+          <div class="grid" id="groupsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="page-detail">
+      <section class="section">
+        <div class="container">
+          <a href="#" class="back-link" onclick="go('home');return false;">← voltar para todos os grupos</a>
+          <div id="detailContent"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="page-ranking">
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div><h2>🏆 Ranking de comunidades</h2><p>Os grupos mais curtidos pela comunidade</p></div>
+          </div>
+          <div class="grid" id="rankingGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="page-profile">
+      <section class="section">
+        <div class="container" id="profileContent"></div>
+      </section>
+    </div>
+
+    <div class="page" id="page-admin">
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div><h2>🛡️ Área administrativa</h2><p>Modere grupos e usuários da plataforma</p></div>
+          </div>
+          <div id="adminContent"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="site">
+    <div class="container footer-row">
+      <div class="brand" style="font-size:14px;"><span class="dot" style="width:7px;height:7px;"></span>dev/community</div>
+      <div class="footer-links">
+        <a href="#" onclick="go('home');return false;">Início</a>
+        <a href="#" onclick="go('ranking');return false;">Ranking</a>
+        <a href="#" onclick="requireAuth(()=>openGroupModal())">Criar grupo</a>
+      </div>
+      <div>© 2026 Dev Community — feito por devs, para devs.</div>
+    </div>
+  </footer>
+</div>
+
+<div class="overlay" id="authOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authOverlay')">✕</button>
+    <div id="authModalBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="groupOverlay">
+  <div class="modal wide">
+    <button class="modal-close" onclick="closeModal('groupOverlay')">✕</button>
+    <h2 id="groupModalTitle">Criar novo grupo</h2>
+    <p class="sub">Compartilhe sua comunidade com outros desenvolvedores</p>
+    <form id="groupForm" onsubmit="return handleGroupSubmit(event)">
+      <input type="hidden" id="groupEditId">
+      <div class="field" id="f-name">
+        <label>Nome do grupo</label>
+        <input id="g-name" placeholder="Ex: React Brasil" maxlength="60">
+        <div class="field-error">Informe um nome com pelo menos 3 caracteres.</div>
+      </div>
+      <div class="field" id="f-category">
+        <label>Categoria</label>
+        <select id="g-category">
+          <option value="">Selecione uma categoria</option>
+        </select>
+        <div class="field-error">Selecione uma categoria.</div>
+      </div>
+      <div class="field" id="f-image">
+        <label>Imagem do grupo</label>
+        <div class="image-or">
+          <button type="button" id="imgModeUrl" class="active" onclick="setImageMode('url')">URL da imagem</button>
+          <button type="button" id="imgModeUpload" onclick="setImageMode('upload')">Upload de arquivo</button>
+        </div>
+        <input id="g-imageUrl" placeholder="https://exemplo.com/imagem.png">
+        <input id="g-imageFile" type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
+        <img id="imgPreview" class="img-preview">
+        <div class="field-hint">Opcional — sem imagem, geramos um ícone com a inicial do grupo.</div>
+      </div>
+      <div class="field" id="f-desc">
+        <label>Descrição detalhada</label>
+        <textarea id="g-desc" placeholder="Conte do que se trata o grupo, regras, foco técnico, frequência de eventos..." maxlength="600"></textarea>
+        <div class="field-error">Escreva uma descrição com pelo menos 20 caracteres.</div>
+      </div>
+      <div class="field" id="f-link">
+        <label>Link do grupo (WhatsApp, Discord, Telegram...)</label>
+        <input id="g-link" placeholder="https://discord.gg/exemplo">
+        <div class="field-error">Informe um link válido (começando com http:// ou https://).</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('groupOverlay')">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="groupSubmitBtn">Publicar grupo</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-host"></div>
+
+<script>
+/* =========================================================
+   DEV COMMUNITY — frontend completo com persistência local
+   ========================================================= */
+
+const CATEGORIES = ["Front-end","Back-end","Mobile","IA & Data","DevOps","Games","UX/UI","Geral"];
+const DB_KEY = "devcommunity_db_v1";
+let activeCategory = "Todos";
+
+function loadDB(){
+  let db = JSON.parse(localStorage.getItem(DB_KEY) || "null");
+  if(!db){
+    db = seedDB();
+    saveDB(db);
+  }
+  return db;
+}
+function saveDB(db){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+function uid(p){ return p + "_" + Math.random().toString(36).slice(2,10); }
+
+function seedDB(){
+  const users = [
+    {id:"u_admin", name:"Admin", email:"admin@devcommunity.com", password:"admin123", isAdmin:true, createdAt: Date.now()-9e8},
+    {id:"u_ana", name:"Ana Souza", email:"ana@dev.com", password:"123456", isAdmin:false, createdAt: Date.now()-8e8},
+    {id:"u_caio", name:"Caio Lima", email:"caio@dev.com", password:"123456", isAdmin:false, createdAt: Date.now()-7e8},
+  ];
+  const groups = [
+    {id:uid("g"), name:"React Brasil", category:"Front-end", image:"https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&q=80", description:"Comunidade brasileira de React e React Native. Discutimos hooks, performance, arquitetura e compartilhamos vagas. Encontros mensais online com palestras de convidados.", link:"https://discord.gg/example-react", ownerId:"u_ana", createdAt:Date.now()-6e8, likes:["u_admin","u_caio"], flagged:false},
+    {id:uid("g"), name:"Node Devs United", category:"Back-end", image:"https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=600&q=80", description:"Tudo sobre Node.js, Express, NestJS e arquitetura de APIs escaláveis. Code review aberto toda sexta-feira às 19h.", link:"https://discord.gg/example-node", ownerId:"u_caio", createdAt:Date.now()-5e8, likes:["u_ana"], flagged:false},
+    {id:uid("g"), name:"ML Talks", category:"IA & Data", image:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80", description:"Discussões sobre machine learning, LLMs, ciência de dados e papers recentes. Grupo focado em quem está migrando de área para IA.", link:"https://t.me/example-ml", ownerId:"u_admin", createdAt:Date.now()-4e8, likes:["u_ana","u_caio","u_admin"], flagged:false},
+    {id:uid("g"), name:"Flutter Devs BR", category:"Mobile", image:"", description:"Comunidade de desenvolvedores Flutter no Brasil. Trocamos pacotes, dicas de performance e ajudamos iniciantes a publicar seu primeiro app.", link:"https://chat.whatsapp.com/example-flutter", ownerId:"u_ana", createdAt:Date.now()-3e8, likes:[], flagged:false},
+    {id:uid("g"), name:"DevOps na Prática", category:"DevOps", image:"https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=600&q=80", description:"Kubernetes, CI/CD, Terraform e cultura DevOps no dia a dia. Compartilhamos incidentes reais (post-mortems) para todo mundo aprender.", link:"https://discord.gg/example-devops", ownerId:"u_caio", createdAt:Date.now()-2e8, likes:["u_admin"], flagged:false},
+    {id:uid("g"), name:"UX Code Bridge", category:"UX/UI", image:"", description:"Espaço para devs e designers conversarem a mesma língua: design systems, handoff, acessibilidade e prototipação.", link:"https://discord.gg/example-ux", ownerId:"u_admin", createdAt:Date.now()-1e8, likes:["u_ana"], flagged:false},
+  ];
+  return {users, groups, session:null};
+}
+
+let DB = loadDB();
+let currentUser = null; 
+let imageMode = "url";
+let uploadedImageData = "";
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+
+/* ---------------- Toast ---------------- */
+function toast(msg, type=""){
+  const host = document.getElementById('toast-host');
+  const el = document.createElement('div');
+  el.className = "toast" + (type==="error" ? " error" : "");
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(()=>{ el.style.opacity="0"; el.style.transition=".3s"; setTimeout(()=>el.remove(),300); }, 2800);
+}
+
+/* ---------------- Auth ---------------- */
+function getSessionUser(){
+  if(!DB.session) return null;
+  return DB.users.find(u=>u.id===DB.session) || null;
+}
+
+function refreshAuthArea(){
+  currentUser = getSessionUser();
+  const area = document.getElementById('authArea');
+  document.getElementById('adminLink').style.display = currentUser && currentUser.isAdmin ? "" : "none";
+  if(currentUser){
+    area.innerHTML = `
+      <div class="user-menu">
+        <button class="user-trigger" onclick="toggleUserMenu()">
+          <div class="avatar">${initials(currentUser.name)}</div>
+        </button>
+        <div class="dropdown" id="userDropdown">
+          <div style="padding:8px 12px 4px;">
+            <div style="font-weight:700; font-size:14px;">${escapeHtml(currentUser.name)}</div>
+            <div style="font-size:12px; color:var(--text-faint);">${escapeHtml(currentUser.email)}</div>
+          </div>
+          <hr>
+          <a href="#" onclick="go('profile');closeUserMenu();return false;">Meu perfil</a>
+          ${currentUser.isAdmin ? `<a href="#" onclick="go('admin');closeUserMenu();return false;">Área admin</a>` : ""}
+          <hr>
+          <button onclick="logout()">Sair</button>
+        </div>
+      </div>`;
+  } else {
+    area.innerHTML = `<button class="btn btn-sm" onclick="openAuthModal('login')">Entrar</button>
+      <button class="btn btn-primary btn-sm" onclick="openAuthModal('signup')">Criar conta</button>`;
+  }
+  updateStats();
+}
+
+function initials(name){ return name.split(" ").map(p=>p[0]).slice(0,2).join("").toUpperCase(); }
+function toggleUserMenu(){ document.getElementById('userDropdown').classList.toggle('open'); }
+function closeUserMenu(){ const d=document.getElementById('userDropdown'); if(d) d.classList.remove('open'); }
+document.addEventListener('click', (e)=>{
+  if(!e.target.closest('.user-menu')) closeUserMenu();
+});
+
+function logout(){
+  DB.session = null; saveDB(DB); refreshAuthArea(); toast("Você saiu da sua conta."); go('home');
+}
+
+function requireAuth(fn){
+  if(currentUser) return fn();
+  openAuthModal('login');
+}
+
+function openAuthModal(mode){
+  const body = document.getElementById('authModalBody');
+  if(mode === 'login'){
+    body.innerHTML = `
+      <h2>Entrar</h2>
+      <p class="sub">Acesse sua conta para criar e curtir grupos</p>
+      <div class="field" id="l-f-email"><label>E-mail</label><input id="l-email" placeholder="voce@email.com"><div class="field-error">Informe um e-mail válido.</div></div>
+      <div class="field" id="l-f-pass"><label>Senha</label><input id="l-pass" type="password" placeholder="••••••••"><div class="field-error">Informe sua senha.</div></div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="handleLogin()">Entrar</button>
+      <div class="switch-text">Não tem uma conta? <button onclick="openAuthModal('signup')">Cadastre-se</button></div>`;
+  } else {
+    body.innerHTML = `
+      <h2>Criar conta</h2>
+      <p class="sub">Faça parte da maior comunidade de desenvolvedores</p>
+      <div class="field" id="s-f-name"><label>Nome completo</label><input id="s-name" placeholder="Seu nome"><div class="field-error">Insira seu nome.</div></div>
+      <div class="field" id="s-f-email"><label>E-mail</label><input id="s-email" placeholder="voce@email.com"><div class="field-error">E-mail inválido ou já cadastrado.</div></div>
+      <div class="field" id="s-f-pass"><label>Senha</label><input id="s-pass" type="password" placeholder="Mínimo 6 caracteres"><div class="field-error">A senha deve conter pelo menos 6 caracteres.</div></div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="handleSignup()">Cadastrar</button>
+      <div class="switch-text">Já tem conta? <button onclick="openAuthModal('login')">Entrar</button></div>`;
+  }
+  document.getElementById('authOverlay').classList.add('open');
+}
+
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function handleLogin(){
+  const email = document.getElementById('l-email').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  let valid = true;
+  
+  if(!email){ document.getElementById('l-f-email').classList.add('invalid'); valid = false; }
+  else { document.getElementById('l-f-email').classList.remove('invalid'); }
+  if(!pass){ document.getElementById('l-f-pass').classList.add('invalid'); valid = false; }
+  else { document.getElementById('l-f-pass').classList.remove('invalid'); }
+  
+  if(!valid) return;
+  const user = DB.users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass);
+  if(user){
+    DB.session = user.id;
+    saveDB(DB);
+    refreshAuthArea();
+    closeModal('authOverlay');
+    toast(`Bem-vindo de volta, ${user.name}!`);
+    if(document.getElementById('page-profile').classList.contains('active')) go('profile');
+    renderGroups();
+  } else {
+    toast("E-mail ou senha incorretos.", "error");
+  }
+}
+
+function handleSignup(){
+  const name = document.getElementById('s-name').value.trim();
+  const email = document.getElementById('s-email').value.trim();
+  const pass = document.getElementById('s-pass').value;
+  let valid = true;
+
+  if(!name){ document.getElementById('s-f-name').classList.add('invalid'); valid = false; }
+  else { document.getElementById('s-f-name').classList.remove('invalid'); }
+  
+  const exist = DB.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+  if(!email || exist){ document.getElementById('s-f-email').classList.add('invalid'); valid = false; }
+  else { document.getElementById('s-f-email').classList.remove('invalid'); }
+  
+  if(!pass || pass.length < 6){ document.getElementById('s-f-pass').classList.add('invalid'); valid = false; }
+  else { document.getElementById('s-f-pass').classList.remove('invalid'); }
+
+  if(!valid) return;
+
+  const newUser = { id: uid("u"), name, email, password: pass, isAdmin: false, createdAt: Date.now() };
+  DB.users.push(newUser);
+  DB.session = newUser.id;
+  saveDB(DB);
+  refreshAuthArea();
+  closeModal('authOverlay');
+  toast("Conta criada com sucesso!");
+  renderGroups();
+}
+
+/* ---------------- Navigation ---------------- */
+function go(pageId, extraParam = null){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  
+  const targetPage = document.getElementById(`page-${pageId}`);
+  if(targetPage) targetPage.classList.add('active');
+  
+  const navLnk = document.getElementById(`lnk-${pageId}`);
+  if(navLnk) navLnk.classList.add('active');
+
+  window.scrollTo({top: 0});
+
+  if(pageId === 'home') { renderGroups(); }
+  else if(pageId === 'ranking') { renderRanking(); }
+  else if(pageId === 'profile') { renderProfile(); }
+  else if(pageId === 'admin') { renderAdmin(); }
+  else if(pageId === 'detail' && extraParam) { renderDetail(extraParam); }
+}
+
+function toggleMobile(){ document.getElementById('navLinks').classList.toggle('open'); }
+function closeMobile(){ document.getElementById('navLinks').classList.remove('open'); }
+
+/* ---------------- Stats & Logic ---------------- */
+function updateStats(){
+  document.getElementById('statGroups').textContent = DB.groups.filter(g => !g.flagged).length;
+  document.getElementById('statUsers').textContent = DB.users.length;
+  let likes = 0;
+  DB.groups.forEach(g => likes += (g.likes ? g.likes.length : 0));
+  document.getElementById('statLikes').textContent = likes;
+}
+
+/* ---------------- Group Modal ---------------- */
+function openGroupModal(editId = null){
+  const catSel = document.getElementById('g-category');
+  catSel.innerHTML = '<option value="">Selecione uma categoria</option>';
+  CATEGORIES.forEach(c => catSel.innerHTML += `<option value="${c}">${c}</option>`);
+
+  document.getElementById('groupForm').reset();
+  document.getElementById('imgPreview').style.display = "none";
+  uploadedImageData = "";
+  setImageMode('url');
+
+  document.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
+
+  if(editId){
+    const g = DB.groups.find(group => group.id === editId);
+    if(!g) return;
+    document.getElementById('groupModalTitle').textContent = "Editar grupo";
+    document.getElementById('groupEditId').value = g.id;
+    document.getElementById('g-name').value = g.name;
+    document.getElementById('g-category').value = g.category;
+    document.getElementById('g-desc').value = g.description;
+    document.getElementById('g-link').value = g.link;
+    if(g.image && g.image.startsWith('data:')){
+      setImageMode('upload');
+      uploadedImageData = g.image;
+      document.getElementById('imgPreview').src = g.image;
+      document.getElementById('imgPreview').style.display = "block";
+    } else {
+      setImageMode('url');
+      document.getElementById('g-imageUrl').value = g.image;
+      if(g.image) {
+        document.getElementById('imgPreview').src = g.image;
+        document.getElementById('imgPreview').style.display = "block";
+      }
+    }
+  } else {
+    document.getElementById('groupModalTitle').textContent = "Criar novo grupo";
+    document.getElementById('groupEditId').value = "";
+  }
+  document.getElementById('groupOverlay').classList.add('open');
+}
+
+function setImageMode(mode){
+  imageMode = mode;
+  if(mode === 'url'){
+    document.getElementById('imgModeUrl').classList.add('active');
+    document.getElementById('imgModeUpload').classList.remove('active');
+    document.getElementById('g-imageUrl').style.display = "block";
+    document.getElementById('g-imageFile').style.display = "none";
+  } else {
+    document.getElementById('imgModeUpload').classList.add('active');
+    document.getElementById('imgModeUrl').classList.remove('active');
+    document.getElementById('g-imageUrl').style.display = "none";
+    document.getElementById('g-imageFile').style.display = "block";
+  }
+}
+
+function handleImageUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    uploadedImageData = evt.target.result;
+    document.getElementById('imgPreview').src = uploadedImageData;
+    document.getElementById('imgPreview').style.display = "block";
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleGroupSubmit(e){
+  e.preventDefault();
+  if(!currentUser) return false;
+
+  const editId = document.getElementById('groupEditId').value;
+  const name = document.getElementById('g-name').value.trim();
+  const category = document.getElementById('g-category').value;
+  const desc = document.getElementById('g-desc').value.trim();
+  const link = document.getElementById('g-link').value.trim();
+  let imgUrl = imageMode === 'url' ? document.getElementById('g-imageUrl').value.trim() : uploadedImageData;
+
+  let valid = true;
+  if(name.length < 3){ document.getElementById('f-name').classList.add('invalid'); valid = false; }
+  else { document.getElementById('f-name').classList.remove('invalid'); }
+  
+  if(!category){ document.getElementById('f-category').classList.add('invalid'); valid = false; }
+  else { document.getElementById('f-category').classList.remove('invalid'); }
+  
+  if(desc.length < 20){ document.getElementById('f-desc').classList.add('invalid'); valid = false; }
+  else { document.getElementById('f-desc').classList.remove('invalid'); }
+  
+  if(!link.startsWith('http://') && !link.startsWith('https://')){ document.getElementById('f-link').classList.add('invalid'); valid = false; }
+  else { document.getElementById('f-link').classList.remove('invalid'); }
+
+  if(!valid) return false;
+
+  if(editId){
+    const index = DB.groups.findIndex(g => g.id === editId);
+    if(index !== -1 && (DB.groups[index].ownerId === currentUser.id || currentUser.isAdmin)){
+      DB.groups[index].name = name;
+      DB.groups[index].category = category;
+      DB.groups[index].description = desc;
+      DB.groups[index].link = link;
+      DB.groups[index].image = imgUrl;
+      toast("Grupo atualizado com sucesso!");
+    }
+  } else {
+    const newGroup = {
+      id: uid("g"), name, category, image: imgUrl, description: desc, link,
+      ownerId: currentUser.id, createdAt: Date.now(), likes: [], flagged: false
+    };
+    DB.groups.push(newGroup);
+    toast("Grupo publicado com sucesso!");
+  }
+
+  saveDB(DB);
+  closeModal('groupOverlay');
+  updateStats();
+  
+  if(document.getElementById('page-profile').classList.contains('active')) renderProfile();
+  else if(document.getElementById('page-admin').classList.contains('active')) renderAdmin();
+  else go('home');
+
+  return false;
+}
+
+/* ---------------- Render Elements ---------------- */
+function buildGroupGrid(groupsList) {
+  if(groupsList.length === 0){
+    return `<div class="empty-state" style="grid-column: 1/-1;"><div class="big">📭</div><p>Nenhum grupo encontrado nesta listagem.</p></div>`;
+  }
+  return groupsList.map(g => {
+    const isLiked = currentUser && g.likes && g.likes.includes(currentUser.id);
+    const totalLikes = g.likes ? g.likes.length : 0;
+    const ownerUser = DB.users.find(u => u.id === g.ownerId);
+    const ownerName = ownerUser ? ownerUser.name : "Dev";
+    
+    let mediaSection = g.image ? `<img src="${g.image}" class="card-img" alt="${escapeHtml(g.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">` : '';
+    let fallbackSection = `<div class="card-img-fallback" style="${g.image ? 'display:none;' : ''}">${escapeHtml(g.name[0])}</div>`;
+
+    return `
+      <div class="card">
+        ${mediaSection}
+        ${fallbackSection}
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">${escapeHtml(g.category)}</span>
+            <button class="fav-btn ${isLiked ? 'active' : ''}" onclick="toggleLike('${g.id}', event)">❤️ <span style="font-size:13px; font-weight:600; color:var(--text-dim);">${totalLikes}</span></button>
+          </div>
+          <h3>${escapeHtml(g.name)}</h3>
+          <p class="desc">${escapeHtml(g.description)}</p>
+          <div class="card-meta">
+            <div class="owner"><div class="mini-avatar">${initials(ownerName)}</div><span>por ${escapeHtml(ownerName)}</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-ghost btn-sm" onclick="go('detail', '${g.id}')">Ver Detalhes</button>
+            <a href="${escapeHtml(g.link)}" target="_blank" class="btn btn-primary btn-sm">Entrar</a>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderChips(){
+  const host = document.getElementById('categoryChips');
+  if(!host) return;
+  let html = `<button class="chip ${activeCategory === 'Todos' ? 'active' : ''}" onclick="setCategory('Todos')">Todos</button>`;
+  CATEGORIES.forEach(c => {
+    html += `<button class="chip ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`;
+  });
+  host.innerHTML = html;
+}
+
+function setCategory(cat){ activeCategory = cat; renderChips(); renderGroups(); }
+
+function renderGroups(){
+  renderChips();
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+  
+  let list = DB.groups.filter(g => !g.flagged);
+  
+  if(activeCategory !== 'Todos') { list = list.filter(g => g.category === activeCategory); }
+  if(search) { list = list.filter(g => g.name.toLowerCase().includes(search) || g.description.toLowerCase().includes(search)); }
+  
+  if(sort === 'popular') { list.sort((a,b) => (b.likes?b.likes.length:0) - (a.likes?a.likes.length:0)); }
+  else if(sort === 'az') { list.sort((a,b) => a.name.localeCompare(b.name)); }
+  else { list.sort((a,b) => b.createdAt - a.createdAt); }
+  
+  document.getElementById('groupsGrid').innerHTML = buildGroupGrid(list);
+}
+
+function toggleLike(id, event){
+  if(event) event.stopPropagation();
+  if(!currentUser) return openAuthModal('login');
+  
+  const g = DB.groups.find(group => group.id === id);
+  if(!g) return;
+  if(!g.likes) g.likes = [];
+  
+  const idx = g.likes.indexOf(currentUser.id);
+  if(idx !== -1) { g.likes.splice(idx, 1); }
+  else { g.likes.push(currentUser.id); }
+  
+  saveDB(DB);
+  updateStats();
+  
+  if(document.getElementById('page-home').classList.contains('active')) renderGroups();
+  else if(document.getElementById('page-ranking').classList.contains('active')) renderRanking();
+  else if(document.getElementById('page-profile').classList.contains('active')) renderProfile();
+  else if(document.getElementById('page-detail').classList.contains('active')) renderDetail(id);
+}
+
+/* ---------------- Pages Rendering ---------------- */
+function renderDetail(id){
+  const g = DB.groups.find(group => group.id === id);
+  const host = document.getElementById('detailContent');
+  if(!g || g.flagged) { host.innerHTML = "<p>Grupo não encontrado.</p>"; return; }
+  
+  const ownerUser = DB.users.find(u => u.id === g.ownerId);
+  const ownerName = ownerUser ? ownerUser.name : "Dev";
+  const totalLikes = g.likes ? g.likes.length : 0;
+  const isLiked = currentUser && g.likes && g.likes.includes(currentUser.id);
+
+  let mediaArea = g.image ? `<img src="${g.image}" class="detail-img" alt="${escapeHtml(g.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">` : '';
+  let fallbackArea = `<div class="detail-img-fallback" style="${g.image ? 'display:none;' : ''}">${escapeHtml(g.name[0])}</div>`;
+
+  host.innerHTML = `
+    <div class="detail-hero">
+      ${mediaArea}
+      ${fallbackArea}
+      <div class="detail-info">
+        <div class="detail-top">
+          <div>
+            <span class="cat-tag" style="margin-bottom:8px; display:inline-block;">${escapeHtml(g.category)}</span>
+            <h1>${escapeHtml(g.name)}</h1>
+          </div>
+          <button class="btn ${isLiked ? 'btn-primary' : ''}" onclick="toggleLike('${g.id}')">❤️ ${isLiked ? 'Curtido' : 'Curtir'} (${totalLikes})</button>
+        </div>
+        <div class="detail-stats">
+          <span>Criado em: ${new Date(g.createdAt).toLocaleDateString('pt-BR')}</span>
+          <span>•</span>
+          <span>Dono: ${escapeHtml(ownerName)}</span>
+        </div>
+        <p class="detail-desc">${escapeHtml(g.description)}</p>
+        <div style="margin-top:24px;">
+          <a href="${escapeHtml(g.link)}" target="_blank" class="btn btn-primary" style="padding:12px 28px;">Entrar na Comunidade Oficial</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderRanking(){
+  let list = [...DB.groups].filter(g => !g.flagged);
+  list.sort((a,b) => (b.likes?b.likes.length:0) - (a.likes?a.likes.length:0));
+  document.getElementById('rankingGrid').innerHTML = buildGroupGrid(list);
+}
+
+function renderProfile(){
+  const host = document.getElementById('profileContent');
+  if(!currentUser) { host.innerHTML = "<p>Faça login para ver seu perfil.</p>"; return; }
+  
+  let myGroups = DB.groups.filter(g => g.ownerId === currentUser.id);
+  
+  host.innerHTML = `
+    <div class="profile-head">
+      <div class="profile-avatar">${initials(currentUser.name)}</div>
+      <div>
+        <div class="profile-name">${escapeHtml(currentUser.name)}</div>
+        <div class="profile-email">${escapeHtml(currentUser.email)}</div>
+      </div>
+    </div>
+    <div class="tabs"><button class="tab active">Meus Grupos (${myGroups.length})</button></div>
+    <div class="grid">
+      ${myGroups.map(g => `
+        <div class="card">
+          <div class="card-body">
+            <span class="cat-tag">${escapeHtml(g.category)}</span>
+            <h3 style="margin-top:6px;">${escapeHtml(g.name)}</h3>
+            <p class="desc">${escapeHtml(g.description)}</p>
+            <div class="card-actions" style="margin-top:16px;">
+              <button class="btn btn-sm" onclick="openGroupModal('${g.id}')">✏️ Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteGroup('${g.id}')">🗑️ Excluir</button>
+            </div>
+          </div>
+        </div>
+      `).join('') || '<p style="grid-column:1/-1; color:var(--text-faint);">Você ainda não cadastrou nenhum grupo.</p>'}
+    </div>`;
+}
+
+function deleteGroup(id){
+  if(!confirm("Tem certeza que deseja excluir este grupo?")) return;
+  DB.groups = DB.groups.filter(g => g.id !== id);
+  saveDB(DB);
+  toast("Grupo removido.");
+  updateStats();
+  if(document.getElementById('page-admin').classList.contains('active')) renderAdmin();
+  else renderProfile();
+}
+
+function renderAdmin(){
+  const host = document.getElementById('adminContent');
+  if(!currentUser || !currentUser.isAdmin) { host.innerHTML = "<p>Acesso negado.</p>"; return; }
+  
+  host.innerHTML = `
+    <div style="overflow-x:auto;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Grupo</th>
+            <th>Categoria</th>
+            <th>Criador</th>
+            <th>Curtidas</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${DB.groups.map(g => {
+            const owner = DB.users.find(u => u.id === g.ownerId);
+            return `
+              <tr>
+                <td><strong>${escapeHtml(g.name)}</strong></td>
+                <td><span class="badge">${escapeHtml(g.category)}</span></td>
+                <td>${escapeHtml(owner ? owner.name : 'Desconhecido')}</td>
+                <td>❤️ ${g.likes ? g.likes.length : 0}</td>
+                <td>${g.flagged ? '<span style="color:#ff6b6b">Ocultado</span>' : '<span style="color:#27c93f">Ativo</span>'}</td>
+                <td>
+                  <button class="btn btn-sm" onclick="toggleFlagGroup('${g.id}')">${g.flagged ? '✔️ Reativar' : '👁️ Ocultar'}</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteGroup('${g.id}')">Excluir</button>
+                </td>
+              </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function toggleFlagGroup(id){
+  const g = DB.groups.find(group => group.id === id);
+  if(!g) return;
+  g.flagged = !g.flagged;
+  saveDB(DB);
+  toast(g.flagged ? "Grupo ocultado da busca principal." : "Grupo reativado.");
+  renderAdmin();
+}
+
+/* ---------------- Init ---------------- */
+document.addEventListener("DOMContentLoaded", () => {
+  refreshAuthArea();
+  renderGroups();
+  
+  // Trata rotas simples via Hash caso o usuário use botões do navegador
+  window.addEventListener("hashchange", () => {
+    const h = window.location.hash;
+    if(h === "#/" || h === "") go('home');
+    else if(h === "#ranking") go('ranking');
+    else if(h === "#profile") go('profile');
+    else if(h === "#admin") go('admin');
+  });
+});
+
+</script>
+</body>
+</html>
